@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);BIKES</DefineConstants>
+  </PropertyGroup>
+</Project>

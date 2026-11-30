@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>materials</name>
+    </assembly>
+    <members>
+        <member name="M:TradePractice.ProductEditor.RemoveUnusedPhoto(TradePractice.Store,System.String)">
+            <summary>Удаляет прежний файл после успешной записи, если на него больше нет ссылок в каталоге.</summary>
+        </member>
+        <member name="M:TradePractice.ShopWindow.RenderProducts">
+            <summary>Совмещает поиск по нескольким текстовым полям, фильтр и выбранный порядок.</summary>
+        </member>
+        <member name="M:TradePractice.Store.Authenticate(System.String,System.String)">
+            <summary>Проверяет пароль по хешу PBKDF2 с солью из записи пользователя.</summary>
+            <param name="login">Логин из импортированной учётной записи.</param>
+            <param name="password">Пароль с учётом регистра.</param>
+            <returns>Сеанс с ролью пользователя при совпадении учётных данных.</returns>
+        </member>
+        <member name="M:TradePractice.Store.SaveProduct(TradePractice.Session,System.Nullable{System.Int32},TradePractice.ProductDraft)">
+            <summary>Сохраняет карточку товара. Для нового товара вычисляет очередной ID внутри транзакции.</summary>
+        </member>
+        <member name="M:TradePractice.Store.SaveOrder(TradePractice.Session,System.Nullable{System.Int32},TradePractice.OrderDraft)">
+            <summary>Сохраняет заказ и его позиции атомарно, сохраняя импортированные сведения о клиенте.</summary>
+        </member>
+        <member name="T:TradePractice.Model.TradeContext">
+            <summary>Контекст EF6 Database First с метаданными из модели Trade.edmx.</summary>
+        </member>
+    </members>
+</doc>

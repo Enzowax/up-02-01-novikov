@@ -1,0 +1,706 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <edmx:Runtime>
+    <edmx:StorageModels>
+      <Schema Namespace="Trade.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="UserRole">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="RoleId" Type="int" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" Nullable="false" MaxLength="180" />
+          <Property Name="Login" Type="nvarchar" Nullable="false" MaxLength="160" />
+          <Property Name="Salt" Type="binary" Nullable="false" MaxLength="16" />
+          <Property Name="PasswordHash" Type="binary" Nullable="false" MaxLength="32" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="Manufacturer">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="Supplier">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="Unit">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="40" />
+        </EntityType>
+        <EntityType Name="CatalogProduct">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Article" Type="nvarchar" Nullable="false" MaxLength="32" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="260" />
+          <Property Name="CategoryId" Type="int" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" Nullable="false" MaxLength="2000" />
+          <Property Name="ManufacturerId" Type="int" Nullable="false" />
+          <Property Name="SupplierId" Type="int" Nullable="false" />
+          <Property Name="Price" Type="decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="UnitId" Type="int" Nullable="false" />
+          <Property Name="Stock" Type="int" Nullable="false" />
+          <Property Name="Discount" Type="decimal" Nullable="false" Precision="5" Scale="2" />
+          <Property Name="Photo" Type="nvarchar" Nullable="true" MaxLength="160" />
+        </EntityType>
+        <EntityType Name="PickupPoint">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="260" />
+        </EntityType>
+        <EntityType Name="OrderStatus">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="nvarchar" Nullable="false" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="PickupPointId" Type="int" Nullable="false" />
+          <Property Name="CustomerId" Type="int" Nullable="true" />
+          <Property Name="PickupCode" Type="int" Nullable="true" />
+          <Property Name="OrderedOn" Type="date" Nullable="true" />
+          <Property Name="DeliveryOn" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PurchaseLine">
+          <Key>
+            <PropertyRef Name="OrderId" />
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="OrderId" Type="int" Nullable="false" />
+          <Property Name="ProductId" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Account_RoleId">
+          <End Role="UserRole" Type="Trade.Store.UserRole" Multiplicity="1" />
+          <End Role="Account" Type="Trade.Store.Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserRole">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Account">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CatalogProduct_CategoryId">
+          <End Role="Category" Type="Trade.Store.Category" Multiplicity="1" />
+          <End Role="CatalogProduct" Type="Trade.Store.CatalogProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CatalogProduct">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CatalogProduct_ManufacturerId">
+          <End Role="Manufacturer" Type="Trade.Store.Manufacturer" Multiplicity="1" />
+          <End Role="CatalogProduct" Type="Trade.Store.CatalogProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Manufacturer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CatalogProduct">
+              <PropertyRef Name="ManufacturerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CatalogProduct_SupplierId">
+          <End Role="Supplier" Type="Trade.Store.Supplier" Multiplicity="1" />
+          <End Role="CatalogProduct" Type="Trade.Store.CatalogProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CatalogProduct">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CatalogProduct_UnitId">
+          <End Role="Unit" Type="Trade.Store.Unit" Multiplicity="1" />
+          <End Role="CatalogProduct" Type="Trade.Store.CatalogProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Unit">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CatalogProduct">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_StatusId">
+          <End Role="OrderStatus" Type="Trade.Store.OrderStatus" Multiplicity="1" />
+          <End Role="Order" Type="Trade.Store.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="StatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_PickupPointId">
+          <End Role="PickupPoint" Type="Trade.Store.PickupPoint" Multiplicity="1" />
+          <End Role="Order" Type="Trade.Store.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PickupPoint">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="PickupPointId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_CustomerId">
+          <End Role="Account" Type="Trade.Store.Account" Multiplicity="0..1" />
+          <End Role="Order" Type="Trade.Store.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseLine_OrderId">
+          <End Role="Order" Type="Trade.Store.Order" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PurchaseLine" Type="Trade.Store.PurchaseLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PurchaseLine">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseLine_ProductId">
+          <End Role="CatalogProduct" Type="Trade.Store.CatalogProduct" Multiplicity="1" />
+          <End Role="PurchaseLine" Type="Trade.Store.PurchaseLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CatalogProduct">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PurchaseLine">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="TradeStore">
+          <EntitySet Name="Roles" EntityType="Trade.Store.UserRole" Schema="dbo" />
+          <EntitySet Name="Users" EntityType="Trade.Store.Account" Schema="dbo" />
+          <EntitySet Name="Categories" EntityType="Trade.Store.Category" Schema="dbo" />
+          <EntitySet Name="Manufacturers" EntityType="Trade.Store.Manufacturer" Schema="dbo" />
+          <EntitySet Name="Suppliers" EntityType="Trade.Store.Supplier" Schema="dbo" />
+          <EntitySet Name="Units" EntityType="Trade.Store.Unit" Schema="dbo" />
+          <EntitySet Name="Products" EntityType="Trade.Store.CatalogProduct" Schema="dbo" />
+          <EntitySet Name="PickupPoints" EntityType="Trade.Store.PickupPoint" Schema="dbo" />
+          <EntitySet Name="OrderStatuses" EntityType="Trade.Store.OrderStatus" Schema="dbo" />
+          <EntitySet Name="Orders" EntityType="Trade.Store.Order" Schema="dbo" />
+          <EntitySet Name="OrderItems" EntityType="Trade.Store.PurchaseLine" Schema="dbo" />
+          <AssociationSet Name="FK_Account_RoleId" Association="Trade.Store.FK_Account_RoleId">
+            <End Role="UserRole" EntitySet="Roles" />
+            <End Role="Account" EntitySet="Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CatalogProduct_CategoryId" Association="Trade.Store.FK_CatalogProduct_CategoryId">
+            <End Role="Category" EntitySet="Categories" />
+            <End Role="CatalogProduct" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CatalogProduct_ManufacturerId" Association="Trade.Store.FK_CatalogProduct_ManufacturerId">
+            <End Role="Manufacturer" EntitySet="Manufacturers" />
+            <End Role="CatalogProduct" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CatalogProduct_SupplierId" Association="Trade.Store.FK_CatalogProduct_SupplierId">
+            <End Role="Supplier" EntitySet="Suppliers" />
+            <End Role="CatalogProduct" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CatalogProduct_UnitId" Association="Trade.Store.FK_CatalogProduct_UnitId">
+            <End Role="Unit" EntitySet="Units" />
+            <End Role="CatalogProduct" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_StatusId" Association="Trade.Store.FK_Order_StatusId">
+            <End Role="OrderStatus" EntitySet="OrderStatuses" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_PickupPointId" Association="Trade.Store.FK_Order_PickupPointId">
+            <End Role="PickupPoint" EntitySet="PickupPoints" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_CustomerId" Association="Trade.Store.FK_Order_CustomerId">
+            <End Role="Account" EntitySet="Users" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseLine_OrderId" Association="Trade.Store.FK_PurchaseLine_OrderId">
+            <End Role="Order" EntitySet="Orders" />
+            <End Role="PurchaseLine" EntitySet="OrderItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseLine_ProductId" Association="Trade.Store.FK_PurchaseLine_ProductId">
+            <End Role="CatalogProduct" EntitySet="Products" />
+            <End Role="PurchaseLine" EntitySet="OrderItems" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <edmx:ConceptualModels>
+      <Schema Namespace="Trade" Alias="Self" xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation">
+        <EntityType Name="UserRole">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Account">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleId" Type="Int32" Nullable="false" />
+          <Property Name="FullName" Type="String" Nullable="false" MaxLength="180" FixedLength="false" Unicode="true" />
+          <Property Name="Login" Type="String" Nullable="false" MaxLength="160" FixedLength="false" Unicode="true" />
+          <Property Name="Salt" Type="Binary" Nullable="false" MaxLength="16" FixedLength="true" />
+          <Property Name="PasswordHash" Type="Binary" Nullable="false" MaxLength="32" FixedLength="true" />
+        </EntityType>
+        <EntityType Name="Category">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Manufacturer">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Supplier">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Unit">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CatalogProduct">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Article" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="260" FixedLength="false" Unicode="true" />
+          <Property Name="CategoryId" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="ManufacturerId" Type="Int32" Nullable="false" />
+          <Property Name="SupplierId" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="UnitId" Type="Int32" Nullable="false" />
+          <Property Name="Stock" Type="Int32" Nullable="false" />
+          <Property Name="Discount" Type="Decimal" Nullable="false" Precision="5" Scale="2" />
+          <Property Name="Photo" Type="String" Nullable="true" MaxLength="160" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="PickupPoint">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="260" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="OrderStatus">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="PickupPointId" Type="Int32" Nullable="false" />
+          <Property Name="CustomerId" Type="Int32" Nullable="true" />
+          <Property Name="PickupCode" Type="Int32" Nullable="true" />
+          <Property Name="OrderedOn" Type="DateTime" Nullable="true" />
+          <Property Name="DeliveryOn" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PurchaseLine">
+          <Key>
+            <PropertyRef Name="OrderId" />
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="ProductId" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Account_RoleId">
+          <End Role="UserRole" Type="Trade.UserRole" Multiplicity="1" />
+          <End Role="Account" Type="Trade.Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserRole">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Account">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CatalogProduct_CategoryId">
+          <End Role="Category" Type="Trade.Category" Multiplicity="1" />
+          <End Role="CatalogProduct" Type="Trade.CatalogProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CatalogProduct">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CatalogProduct_ManufacturerId">
+          <End Role="Manufacturer" Type="Trade.Manufacturer" Multiplicity="1" />
+          <End Role="CatalogProduct" Type="Trade.CatalogProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Manufacturer">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CatalogProduct">
+              <PropertyRef Name="ManufacturerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CatalogProduct_SupplierId">
+          <End Role="Supplier" Type="Trade.Supplier" Multiplicity="1" />
+          <End Role="CatalogProduct" Type="Trade.CatalogProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CatalogProduct">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CatalogProduct_UnitId">
+          <End Role="Unit" Type="Trade.Unit" Multiplicity="1" />
+          <End Role="CatalogProduct" Type="Trade.CatalogProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Unit">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CatalogProduct">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_StatusId">
+          <End Role="OrderStatus" Type="Trade.OrderStatus" Multiplicity="1" />
+          <End Role="Order" Type="Trade.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="StatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_PickupPointId">
+          <End Role="PickupPoint" Type="Trade.PickupPoint" Multiplicity="1" />
+          <End Role="Order" Type="Trade.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PickupPoint">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="PickupPointId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_CustomerId">
+          <End Role="Account" Type="Trade.Account" Multiplicity="0..1" />
+          <End Role="Order" Type="Trade.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseLine_OrderId">
+          <End Role="Order" Type="Trade.Order" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PurchaseLine" Type="Trade.PurchaseLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PurchaseLine">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PurchaseLine_ProductId">
+          <End Role="CatalogProduct" Type="Trade.CatalogProduct" Multiplicity="1" />
+          <End Role="PurchaseLine" Type="Trade.PurchaseLine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CatalogProduct">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="PurchaseLine">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="TradeEntities">
+          <EntitySet Name="Roles" EntityType="Trade.UserRole" />
+          <EntitySet Name="Users" EntityType="Trade.Account" />
+          <EntitySet Name="Categories" EntityType="Trade.Category" />
+          <EntitySet Name="Manufacturers" EntityType="Trade.Manufacturer" />
+          <EntitySet Name="Suppliers" EntityType="Trade.Supplier" />
+          <EntitySet Name="Units" EntityType="Trade.Unit" />
+          <EntitySet Name="Products" EntityType="Trade.CatalogProduct" />
+          <EntitySet Name="PickupPoints" EntityType="Trade.PickupPoint" />
+          <EntitySet Name="OrderStatuses" EntityType="Trade.OrderStatus" />
+          <EntitySet Name="Orders" EntityType="Trade.Order" />
+          <EntitySet Name="OrderItems" EntityType="Trade.PurchaseLine" />
+          <AssociationSet Name="FK_Account_RoleId" Association="Trade.FK_Account_RoleId">
+            <End Role="UserRole" EntitySet="Roles" />
+            <End Role="Account" EntitySet="Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CatalogProduct_CategoryId" Association="Trade.FK_CatalogProduct_CategoryId">
+            <End Role="Category" EntitySet="Categories" />
+            <End Role="CatalogProduct" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CatalogProduct_ManufacturerId" Association="Trade.FK_CatalogProduct_ManufacturerId">
+            <End Role="Manufacturer" EntitySet="Manufacturers" />
+            <End Role="CatalogProduct" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CatalogProduct_SupplierId" Association="Trade.FK_CatalogProduct_SupplierId">
+            <End Role="Supplier" EntitySet="Suppliers" />
+            <End Role="CatalogProduct" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CatalogProduct_UnitId" Association="Trade.FK_CatalogProduct_UnitId">
+            <End Role="Unit" EntitySet="Units" />
+            <End Role="CatalogProduct" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_StatusId" Association="Trade.FK_Order_StatusId">
+            <End Role="OrderStatus" EntitySet="OrderStatuses" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_PickupPointId" Association="Trade.FK_Order_PickupPointId">
+            <End Role="PickupPoint" EntitySet="PickupPoints" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_CustomerId" Association="Trade.FK_Order_CustomerId">
+            <End Role="Account" EntitySet="Users" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseLine_OrderId" Association="Trade.FK_PurchaseLine_OrderId">
+            <End Role="Order" EntitySet="Orders" />
+            <End Role="PurchaseLine" EntitySet="OrderItems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PurchaseLine_ProductId" Association="Trade.FK_PurchaseLine_ProductId">
+            <End Role="CatalogProduct" EntitySet="Products" />
+            <End Role="PurchaseLine" EntitySet="OrderItems" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="TradeStore" CdmEntityContainer="TradeEntities">
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="Trade.UserRole">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="Trade.Account">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Salt" ColumnName="Salt" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Categories">
+            <EntityTypeMapping TypeName="Trade.Category">
+              <MappingFragment StoreEntitySet="Categories">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Manufacturers">
+            <EntityTypeMapping TypeName="Trade.Manufacturer">
+              <MappingFragment StoreEntitySet="Manufacturers">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Suppliers">
+            <EntityTypeMapping TypeName="Trade.Supplier">
+              <MappingFragment StoreEntitySet="Suppliers">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Units">
+            <EntityTypeMapping TypeName="Trade.Unit">
+              <MappingFragment StoreEntitySet="Units">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products">
+            <EntityTypeMapping TypeName="Trade.CatalogProduct">
+              <MappingFragment StoreEntitySet="Products">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Article" ColumnName="Article" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ManufacturerId" ColumnName="ManufacturerId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ScalarProperty Name="Stock" ColumnName="Stock" />
+                <ScalarProperty Name="Discount" ColumnName="Discount" />
+                <ScalarProperty Name="Photo" ColumnName="Photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PickupPoints">
+            <EntityTypeMapping TypeName="Trade.PickupPoint">
+              <MappingFragment StoreEntitySet="PickupPoints">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderStatuses">
+            <EntityTypeMapping TypeName="Trade.OrderStatus">
+              <MappingFragment StoreEntitySet="OrderStatuses">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Orders">
+            <EntityTypeMapping TypeName="Trade.Order">
+              <MappingFragment StoreEntitySet="Orders">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="PickupPointId" ColumnName="PickupPointId" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="PickupCode" ColumnName="PickupCode" />
+                <ScalarProperty Name="OrderedOn" ColumnName="OrderedOn" />
+                <ScalarProperty Name="DeliveryOn" ColumnName="DeliveryOn" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderItems">
+            <EntityTypeMapping TypeName="Trade.PurchaseLine">
+              <MappingFragment StoreEntitySet="OrderItems">
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection />
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <edmx:Diagrams><Diagram DiagramId="0537c16b49ae406d8b8b658a2d4c14c7" Name="Trade" ZoomLevel="80">
+      <EntityTypeShape EntityType="Trade.UserRole" Width="1.95" PointX="0.75" PointY="0.75" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Account" Width="1.95" PointX="0.75" PointY="2.5" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.PickupPoint" Width="1.95" PointX="0.75" PointY="5" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.OrderStatus" Width="1.95" PointX="0.75" PointY="6.5" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Order" Width="1.95" PointX="3.3" PointY="5" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.PurchaseLine" Width="1.95" PointX="5.9" PointY="5" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.CatalogProduct" Width="1.95" PointX="5.9" PointY="0.75" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Category" Width="1.95" PointX="8.6" PointY="0.75" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Manufacturer" Width="1.95" PointX="8.6" PointY="2.3" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Supplier" Width="1.95" PointX="8.6" PointY="3.85" IsExpanded="true" />
+      <EntityTypeShape EntityType="Trade.Unit" Width="1.95" PointX="8.6" PointY="5.4" IsExpanded="true" />
+      <AssociationConnector Association="Trade.FK_Account_RoleId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_CatalogProduct_CategoryId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_CatalogProduct_ManufacturerId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_CatalogProduct_SupplierId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_CatalogProduct_UnitId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_Order_StatusId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_Order_PickupPointId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_Order_CustomerId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_PurchaseLine_OrderId" ManuallyRouted="false" />
+      <AssociationConnector Association="Trade.FK_PurchaseLine_ProductId" ManuallyRouted="false" />
+    </Diagram></edmx:Diagrams>
+  </Designer>
+</edmx:Edmx>

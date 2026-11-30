@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <ApplicationIcon>images\icon.ico</ApplicationIcon>
+    <StartupObject>TradePractice.Program</StartupObject>
+    <DefineConstants Condition="'$(PracticeTest)' == 'true'">$(DefineConstants);PRACTICE_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)src\*.cs;$(MSBuildThisFileDirectory)src\Model\*.cs" Link="%(Filename)%(Extension)" />
+    <None Include="$(MSBuildThisFileDirectory)src\Model\Trade.edmx" Link="Model\Trade.edmx" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)src\Model\Trade.csdl;$(MSBuildThisFileDirectory)src\Model\Trade.ssdl;$(MSBuildThisFileDirectory)src\Model\Trade.msl" LogicalName="Model.%(Filename)%(Extension)" />
+    <PackageReference Include="EntityFramework" Version="6.5.1" />
+    <Content Include="images\**\*" Exclude="images\custom\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="$(MSBuildThisFileDirectory)tests\PracticeTest.cs" Condition="'$(PracticeTest)' == 'true'" Link="PracticeTest.cs" />
+  </ItemGroup>
+</Project>

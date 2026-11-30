@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="practice" name="Продажа строительных материалов">
+    <mxGraphModel grid="1" page="1" pageWidth="1040" pageHeight="755">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" value="Продажа строительных материалов" style="swimlane;startSize=38;fillColor=#edf2f8;swimlaneFillColor=#ffffff;collapsible=0;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="181" y="91" width="663" height="582" as="geometry" />
+        </mxCell>
+        <mxCell id="guest_catalog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="guest" target="catalog" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="184" y="192" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="client_catalog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="client" target="catalog" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="166" y="392" />
+              <mxPoint x="166" y="219" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="client_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="client" target="login" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="397" />
+              <mxPoint x="190" y="269" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="client_logout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="client" target="logout" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="208" y="402" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manager_catalog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="manager" target="catalog" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="276" />
+              <mxPoint x="870" y="145" />
+              <mxPoint x="500" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manager_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="manager" target="login" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="843" y="282" />
+              <mxPoint x="843" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manager_logout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="manager" target="logout" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="854" y="289" />
+              <mxPoint x="854" y="375" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manager_search" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="manager" target="search" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="865" y="270" />
+              <mxPoint x="865" y="192" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="manager_orders" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="manager" target="orders" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="878" y="304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin_manager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=0;" edge="1" source="admin" target="manager" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="991" y="577" />
+              <mxPoint x="991" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin_products" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="admin" target="products" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="852" y="573" />
+              <mxPoint x="852" y="473" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="admin_orderedit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;" edge="1" source="admin" target="orderedit" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog" value="Просмотреть каталог" style="ellipse;whiteSpace=wrap;html=1;fillColor=#edf2f8;fontSize=13;" vertex="1" parent="system">
+          <mxGeometry x="81" y="59" width="254" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="login" value="Войти по логину и паролю" style="ellipse;whiteSpace=wrap;html=1;fillColor=#edf2f8;fontSize=13;" vertex="1" parent="system">
+          <mxGeometry x="81" y="150" width="254" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="logout" value="Выйти из сеанса" style="ellipse;whiteSpace=wrap;html=1;fillColor=#edf2f8;fontSize=13;" vertex="1" parent="system">
+          <mxGeometry x="81" y="244" width="254" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="search" value="Поиск, фильтрация&lt;br&gt;и сортировка" style="ellipse;whiteSpace=wrap;html=1;fillColor=#edf2f8;fontSize=13;" vertex="1" parent="system">
+          <mxGeometry x="371" y="75" width="255" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="orders" value="Просмотреть заказы" style="ellipse;whiteSpace=wrap;html=1;fillColor=#edf2f8;fontSize=13;" vertex="1" parent="system">
+          <mxGeometry x="371" y="188" width="255" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="products" value="Управлять товарами" style="ellipse;whiteSpace=wrap;html=1;fillColor=#edf2f8;fontSize=13;" vertex="1" parent="system">
+          <mxGeometry x="371" y="357" width="255" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="orderedit" value="Управлять заказами" style="ellipse;whiteSpace=wrap;html=1;fillColor=#edf2f8;fontSize=13;" vertex="1" parent="system">
+          <mxGeometry x="371" y="475" width="255" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="guest" value="Гость" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="68" y="170" width="40" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="Клиент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="68" y="369" width="40" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="manager" value="Менеджер" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="920" y="253" width="40" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="Администратор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="920" y="550" width="40" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
