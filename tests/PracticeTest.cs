@@ -65,6 +65,7 @@ internal static class PracticeTest
         Check(All<PasswordBox>(window).Any() && messages.Last().Contains("указан неверно"), "Wrong password");
         Login(window, customer);
         AssertRestricted(window);
+        Snap(window, "07-customer");
         Pass("C-01");
         Check(List(window, "Товары").Items.Count == expected, "Customer catalog count");
         Click(window, "Выйти");
@@ -82,6 +83,7 @@ internal static class PracticeTest
         search.Text = first.Article + " " + first.Manufacturer.Split(' ')[0];
         Check(List(window, "Товары").Items.Count == 1, "Multifield search + filter");
         Check(sort.SelectedIndex == 4, "Sort retained");
+        Snap(window, "08-filtered");
         search.Text = "NO_MATCH_123436";
         Check(List(window, "Товары").Items.Count == 0, "No matches");
         search.Clear();
@@ -100,6 +102,7 @@ internal static class PracticeTest
 
         var adminAccount = Account("Администратор");
         Login(window, adminAccount);
+        Snap(window, "09-admin");
         var admin = store.Authenticate(adminAccount[2], adminAccount[3])!;
         var managerSession = store.Authenticate(manager[2], manager[3])!;
         try
@@ -126,6 +129,7 @@ internal static class PracticeTest
             Set(editor, "Количество на складе", "1");
             Set(editor, "Скидка, %", Variant.Threshold.ToString());
             Click(editor, "Выбрать фото");
+            Snap(editor, "10-product-add");
             Click(editor, "Сохранить");
         });
         var added = store.Products().Single(p => p.Article == "UPTEST");
@@ -175,6 +179,7 @@ internal static class PracticeTest
             var selector = Field<ComboBox>(editor, "Артикул товара");
             selector.SelectedValue = first.Id;
             Click(editor, "Записать позицию");
+            Snap(editor, "11-order-add");
             Click(editor, "Сохранить");
         });
         var created = store.Orders(admin).MaxBy(o => o.Id)!;
@@ -195,6 +200,9 @@ internal static class PracticeTest
         });
         Check(store.Orders(admin).Single(o => o.Id == created.Id).StatusId != created.StatusId, "Updated status");
         SelectOrder(window, created.Id);
+        var orderList = List(window, "Список заказов");
+        orderList.ScrollIntoView(orderList.SelectedItem);
+        Snap(window, "12-order-saved");
         Click(window, "Удалить");
         Check(store.Orders(admin).Count == 10 && store.Orders(admin).All(o => o.Id != created.Id), "Deleted order");
         Pass("A-02");
